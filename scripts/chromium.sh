@@ -232,10 +232,10 @@ ok "屏蔽 snap 版 chromium-browser"
 step "$([ "$MODE" = install ] && echo '安装 Chromium' || echo '升级 Chromium')"
 apt-mark unhold chromium >/dev/null 2>&1 || true
 if [ "$MODE" = install ]; then
-  run --retry 3 "apt-get install chromium" apt-get install -y --no-install-recommends chromium \
+  run --retry 3 "apt-get install chromium" apt-get install -y --no-install-recommends --allow-downgrades chromium \
     || die "安装 Chromium 失败" 3
 else
-  run --retry 3 "apt-get upgrade chromium" apt-get install -y --only-upgrade chromium \
+  run --retry 3 "apt-get upgrade chromium" apt-get install -y --only-upgrade --allow-downgrades chromium \
     || die "升级 Chromium 失败" 3
 fi
 
