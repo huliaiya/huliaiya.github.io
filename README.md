@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/huliaiya/huliaiya.github.io/main/assets/logo.png" width="120" height="120" style="border-radius: 50%;" />
-
 # 📦 Huli 资源仓库
 
 **为手机容器 / Linux 环境准备的一键脚本与工具集合**
@@ -149,7 +147,7 @@ GitHub [@huliaiya](https://github.com/huliaiya?tab=repositories) 名下共 26 �
 | 🧠 | [trss-yunzai-plugin-skill](https://github.com/huliaiya/trss-yunzai-plugin-skill) | 给 AI 编码助手（Claude Code / Trae 等）用的 TRSS-Yunzai 插件开发 Skill，也可当作人类可读的开发手册。 | Agent Skill · JavaScript |
 | 💬 | [hulibot](https://github.com/huliaiya/hulibot) | 基于 Linux QQ NT 的 OneBot 11 协议端：不修改 QQ 二进制、不注入，提供 HTTP / 正向 WS / 反向 WS。 | TypeScript · OneBot 11 |
 | 🐦 | [astr-twitter](https://github.com/huliaiya/astr-twitter) | AstrBot 的 X / Twitter 链接解析插件：自动抓取推文里的视频、图片与 GIF 并发到会话。 | Python · AstrBot |
-| 🔌 | [huliapi](https://github.com/huliaiya/huliapi) | huliapi（胡里 API）：可直接部署的 API 分发与管理平台，内置接口管理、计费、卡密、限流防刷、邮件 / Webhook 推送与 MCP。 | PHP · Web 平台 |
+| 🔌 | [huliapi](https://github.com/huliaiya/huliapi) | huliapi（狐狸 API）：可直接部署的 API 分发与管理平台，内置接口管理、计费、卡密、限流防刷、邮件 / Webhook 推送与 MCP。 | PHP · Web 平台 |
 | 🎮 | [NetEase-Plugin](https://github.com/huliaiya/NetEase-Plugin) | TRSS-Yunzai 网易游戏插件：通过网易大神查询游戏战绩、赛季数据、周报与好友数据，支持网页扫码登录。 | JavaScript · TRSS-Yunzai |
 | 🌐 | [huliaiya.github.io](https://github.com/huliaiya/huliaiya.github.io) | 本站源码：资源导航页与一键脚本（Chromium 安装、Linux 换源）。 | 站点 · Shell |
 | 🎨 | `BootElevate`（私有） | miuix_app：把小米 HyperOS / MiuiX 设计语言做成 Flutter 模板，亮暗双主题、Token 化设计系统、路由与持久化契约一次给全。 | Dart · Flutter |

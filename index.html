@@ -310,19 +310,6 @@
             .hero-card { padding: 2rem 1.2rem; border-radius: 28px; }
         }
 
-        .hero-logo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            margin: 0 auto 1.5rem auto;
-            display: block;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-            border: 3px solid rgba(255, 255, 255, 0.8);
-            transition: transform 0.4s var(--ease-bounce);
-        }
-
-        .hero-logo:hover { transform: scale(1.06) rotate(-4deg); }
-
         .hero-title {
             font-size: clamp(28px, 5vw, 42px);
             font-weight: 800;
@@ -1333,7 +1320,6 @@
 
         <!-- Hero Section -->
         <div class="hero-card reveal" id="heroCard">
-            <img src="assets/logo.png" alt="Huli Logo" class="hero-logo" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦊</text></svg>'">
             <h1 class="hero-title"><span class="hero-title-icon"><i class="fas fa-box-open"></i></span> Huli 资源仓库</h1>
             <p class="hero-subtitle">为手机容器 / Linux 环境准备的一键脚本与工具集合</p>
             <p class="hero-desc">无需复杂配置，复制命令即可使用</p>
@@ -1536,7 +1522,7 @@
                     <span class="repo-icon">🔌</span>
                     <span class="repo-name">huliapi</span>
                 </div>
-                <p class="repo-desc">huliapi（胡里 API）：可直接部署的 API 分发与管理平台，内置接口管理、计费、卡密、限流防刷、邮件 / Webhook 推送与 MCP。</p>
+                <p class="repo-desc">huliapi（狐狸 API）：可直接部署的 API 分发与管理平台，内置接口管理、计费、卡密、限流防刷、邮件 / Webhook 推送与 MCP。</p>
                 <div class="repo-tags">
                         <span class="repo-tag star">★ 2</span>
                         <span class="repo-tag">PHP</span>
