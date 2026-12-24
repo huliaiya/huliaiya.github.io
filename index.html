@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>📦 Huli 资源仓库</title>
-    <meta name="description" content="为手机容器 / Linux 环境准备的一键脚本与工具集合">
+    <meta name="description" content="为手机容器 / Linux 环境准备的一键脚本与工具集合，并收录 Huli 名下的全部仓库">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -636,6 +636,161 @@
             word-break: break-word;
         }
 
+        /* ===== 仓库列表 ===== */
+        .repo-note {
+            font-size: 13.5px;
+            color: var(--text-light);
+            margin: -0.8rem 0 1.4rem;
+            line-height: 1.6;
+        }
+
+        .repo-note a {
+            color: var(--c-indigo);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .repo-note a:hover { color: var(--c-purple); }
+
+        .repo-group-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 17px;
+            font-weight: 700;
+            color: #2d3748;
+            margin: 1.6rem 0 0.9rem;
+        }
+
+        .repo-group-title:first-of-type { margin-top: 0; }
+
+        .repo-group-title i {
+            color: var(--c-purple);
+            font-size: 15px;
+        }
+
+        .repo-group-count {
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--c-indigo);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .repo-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+            color: inherit;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.3s var(--ease-bounce);
+        }
+
+        .repo-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 3px;
+            background: var(--gradient-rainbow);
+            background-size: 300% auto;
+            opacity: 0;
+            transform: scaleY(0.5);
+            transform-origin: center;
+            transition: opacity 0.3s ease, transform 0.3s var(--ease-bounce);
+        }
+
+        a.repo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+        }
+
+        a.repo-card:hover::before { opacity: 1; transform: scaleY(1); }
+
+        .repo-card.is-private {
+            border-style: dashed;
+            background: rgba(255, 255, 255, 0.38);
+        }
+
+        .repo-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .repo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            background: linear-gradient(135deg, rgba(240, 98, 146, 0.15), rgba(99, 102, 241, 0.15));
+        }
+
+        .repo-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--c-indigo);
+            word-break: break-word;
+            transition: color 0.2s ease;
+        }
+
+        a.repo-card:hover .repo-name { color: var(--c-purple); }
+
+        .repo-card.is-private .repo-name { color: var(--text-mid); }
+
+        .repo-desc {
+            flex: 1;
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            word-break: break-word;
+        }
+
+        .repo-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .repo-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--c-indigo);
+            background: rgba(99, 102, 241, 0.1);
+            word-break: break-word;
+        }
+
+        .repo-tag.fork { color: #b45309; background: rgba(255, 183, 77, 0.18); }
+        .repo-tag.private { color: var(--c-red); background: rgba(229, 115, 115, 0.16); }
+        .repo-tag.star { color: #a16207; background: rgba(250, 204, 21, 0.18); }
+
+        @media (max-width: 480px) {
+            .repo-grid { grid-template-columns: 1fr; }
+        }
+
         /* ===== 命令复制块 ===== */
         .cmd-wrapper {
             text-align: center;
@@ -1167,6 +1322,7 @@
                 <a href="#about" class="nav-link" data-nav>关于</a>
                 <a href="#plugins" class="nav-link" data-nav>插件</a>
                 <a href="#scripts" class="nav-link" data-nav>脚本</a>
+                <a href="#repos" class="nav-link" data-nav>仓库</a>
                 <a href="#sponsor" class="nav-link" data-nav>赞助</a>
             </div>
         </div>
@@ -1190,6 +1346,10 @@
                 <a href="#scripts" class="btn btn-large btn-plain btn-round">
                     <i class="fas fa-scroll"></i>
                     浏览脚本
+                </a>
+                <a href="#repos" class="btn btn-large btn-plain btn-round">
+                    <i class="fas fa-folder-open"></i>
+                    全部仓库
                 </a>
                 <a href="#sponsor" class="btn btn-large btn-plain btn-round">
                     <i class="fas fa-heart"></i>
@@ -1227,6 +1387,13 @@
                     </div>
                 </div>
                 <div class="feature-item">
+                    <div class="feature-icon">📂</div>
+                    <div class="feature-text">
+                        <h4>全部仓库</h4>
+                        <p>收录名下全部 26 个仓库，原创与 Fork 一目了然</p>
+                    </div>
+                </div>
+                <div class="feature-item">
                     <div class="feature-icon">🔧</div>
                     <div class="feature-text">
                         <h4>持续更新</h4>
@@ -1244,13 +1411,13 @@
             </h2>
 
             <div class="script-scroll">
-                <div class="script-card" onclick="window.open('https://github.com/huliaiya/1plugin', '_blank')">
+                <div class="script-card" onclick="window.open('https://github.com/huliaiya/hulichajian', '_blank')">
                     <span class="script-card-badge">★</span>
                     <div class="script-card-icon" style="padding: 0; overflow: hidden; background: #fff;">
                         <img src="assets/fox-plugin.png" alt="狐狸插件" style="width: 100%; height: 100%; object-fit: cover; border-radius: 14px;" onerror="this.parentElement.innerHTML='🦊'; this.parentElement.style.padding=''; this.parentElement.style.background=''; this.parentElement.style.overflow='visible';">
                     </div>
                     <div class="script-card-title">
-                        <a href="https://github.com/huliaiya/1plugin" target="_blank" onclick="event.stopPropagation()">狐狸插件</a>
+                        <a href="https://github.com/huliaiya/hulichajian" target="_blank" onclick="event.stopPropagation()">狐狸插件</a>
                         <i class="fas fa-external-link-alt script-card-arrow"></i>
                     </div>
                     <div class="script-card-desc">AstrBot 消息记录插件 · 18 平台全覆盖 · MySQL 存储 · Web 管理面板 · 全文搜索</div>
@@ -1287,6 +1454,322 @@
                     <div class="script-card-desc">Linux 一键换源 · 支持 30+ 发行版 · 国内/教育/海外镜像 · 自动备份</div>
                     <span class="script-card-tag">Debian/Ubuntu/CentOS/Arch 等</span>
                 </div>
+            </div>
+        </div>
+
+        <!-- All Repositories -->
+        <div id="repos" class="section-card reveal">
+            <h2 class="section-title">
+                <i class="fas fa-folder-open"></i>
+                我的仓库
+            </h2>
+            <p class="repo-note">GitHub <a href="https://github.com/huliaiya?tab=repositories" target="_blank" rel="noopener">@huliaiya</a> 名下共 26 个仓库：24 个公开、2 个私有（私有仓库仅列名称与简介，不提供链接）。</p>
+
+            <h3 class="repo-group-title">
+                <i class="fas fa-code"></i>
+                原创项目
+                <span class="repo-group-count">11</span>
+            </h3>
+            <div class="repo-grid">
+                <a class="repo-card" href="https://github.com/huliaiya/hulichajian" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🦊</span>
+                    <span class="repo-name">hulichajian</span>
+                </div>
+                <p class="repo-desc">狐狸插件：AstrBot 全平台聊天消息记录，MySQL 存储、Web 管理面板与全文搜索。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 7</span>
+                        <span class="repo-tag">Python</span>
+                        <span class="repo-tag">AstrBot</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/Mugshot" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">📸</span>
+                    <span class="repo-name">Mugshot</span>
+                </div>
+                <p class="repo-desc">基于 TRSS-Yunzai 的设备状态远程查看系统：群内发送指令，即可查看 Android 设备的前台应用、屏幕、电量、温度、网络与使用时长。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 3</span>
+                        <span class="repo-tag">Kotlin</span>
+                        <span class="repo-tag">TRSS-Yunzai</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/trss-yunzai-plugin-skill" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🧠</span>
+                    <span class="repo-name">trss-yunzai-plugin-skill</span>
+                </div>
+                <p class="repo-desc">给 AI 编码助手（Claude Code / Trae 等）用的 TRSS-Yunzai 插件开发 Skill，也可当作人类可读的开发手册。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 3</span>
+                        <span class="repo-tag">Agent Skill</span>
+                        <span class="repo-tag">JavaScript</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/hulibot" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">💬</span>
+                    <span class="repo-name">hulibot</span>
+                </div>
+                <p class="repo-desc">基于 Linux QQ NT 的 OneBot 11 协议端：不修改 QQ 二进制、不注入，提供 HTTP / 正向 WS / 反向 WS。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 2</span>
+                        <span class="repo-tag">TypeScript</span>
+                        <span class="repo-tag">OneBot 11</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/astr-twitter" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🐦</span>
+                    <span class="repo-name">astr-twitter</span>
+                </div>
+                <p class="repo-desc">AstrBot 的 X / Twitter 链接解析插件：自动抓取推文里的视频、图片与 GIF 并发到会话。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 2</span>
+                        <span class="repo-tag">Python</span>
+                        <span class="repo-tag">AstrBot</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/huliapi" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🔌</span>
+                    <span class="repo-name">huliapi</span>
+                </div>
+                <p class="repo-desc">huliapi（胡里 API）：可直接部署的 API 分发与管理平台，内置接口管理、计费、卡密、限流防刷、邮件 / Webhook 推送与 MCP。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 2</span>
+                        <span class="repo-tag">PHP</span>
+                        <span class="repo-tag">Web 平台</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/NetEase-Plugin" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🎮</span>
+                    <span class="repo-name">NetEase-Plugin</span>
+                </div>
+                <p class="repo-desc">TRSS-Yunzai 网易游戏插件：通过网易大神查询游戏战绩、赛季数据、周报与好友数据，支持网页扫码登录。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">JavaScript</span>
+                        <span class="repo-tag">TRSS-Yunzai</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/huliaiya.github.io" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🌐</span>
+                    <span class="repo-name">huliaiya.github.io</span>
+                </div>
+                <p class="repo-desc">本站源码：资源导航页与一键脚本（Chromium 安装、Linux 换源）。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 1</span>
+                        <span class="repo-tag">站点</span>
+                        <span class="repo-tag">Shell</span>
+                </div>
+                </a>
+                <div class="repo-card is-private">
+                <div class="repo-head">
+                    <span class="repo-icon">🎨</span>
+                    <span class="repo-name">BootElevate</span>
+                </div>
+                <p class="repo-desc">miuix_app：把小米 HyperOS / MiuiX 设计语言做成 Flutter 模板，亮暗双主题、Token 化设计系统、路由与持久化契约一次给全。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Dart</span>
+                        <span class="repo-tag">Flutter</span>
+                        <span class="repo-tag private">私有</span>
+                </div>
+                </div>
+                <div class="repo-card is-private">
+                <div class="repo-head">
+                    <span class="repo-icon">🚪</span>
+                    <span class="repo-name">model-gateway</span>
+                </div>
+                <p class="repo-desc">零运行时依赖的 OpenAI 兼容模型网关：多 provider 聚合、Key 鉴权、限流与用量统计，自带状态面板。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Node.js</span>
+                        <span class="repo-tag">网关</span>
+                        <span class="repo-tag private">私有</span>
+                </div>
+                </div>
+                <a class="repo-card" href="https://github.com/huliaiya/k20prolinux" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">📦</span>
+                    <span class="repo-name">k20prolinux</span>
+                </div>
+                <p class="repo-desc">占位仓库，目前仅有一份 README，暂无代码。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">占位</span>
+                </div>
+                </a>
+            </div>
+
+            <h3 class="repo-group-title">
+                <i class="fas fa-code-branch"></i>
+                Fork 的仓库
+                <span class="repo-group-count">15</span>
+            </h3>
+            <div class="repo-grid">
+                <a class="repo-card" href="https://github.com/huliaiya/huliCode" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🤖</span>
+                    <span class="repo-name">huliCode</span>
+                </div>
+                <p class="repo-desc">HuliCode：Android 上的通用 AI Coding Agent，内置 Linux 开发环境与代码编辑器，支持 MCP 协议、本地与远程 SSH。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Kotlin</span>
+                        <span class="repo-tag fork">Fork 自 jieapi/AiCode</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/Agent2API" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🔀</span>
+                    <span class="repo-name">Agent2API</span>
+                </div>
+                <p class="repo-desc">AI 路由网关 + Agent 客户端接管：统一 OpenAI / Anthropic 等模型接口，集中管理账号路由、模型映射、网关 Key 与请求报告。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 1</span>
+                        <span class="repo-tag">Rust</span>
+                        <span class="repo-tag fork">Fork 自 aimod-cc/Agent2API</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/hongmi-ubuntu" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🖥️</span>
+                    <span class="repo-name">hongmi-ubuntu</span>
+                </div>
+                <p class="repo-desc">huliboot（Redmi K20 Pro）Ubuntu 24.04 构建项目：预编译内核 + U-Boot，由 GitHub Actions 一键产出 GNOME 桌面系统镜像。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag star">★ 1</span>
+                        <span class="repo-tag">Shell</span>
+                        <span class="repo-tag fork">Fork 自 GengWei1997/linux-xiaomi-raphael-uboot</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/OpenShamrock" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">☘️</span>
+                    <span class="repo-name">OpenShamrock</span>
+                </div>
+                <p class="repo-desc">OpenShamrock 的 QQ 9.2.95 适配分支：让 Shamrock 继续在 QQ 9.2.95 上加载，保持 OneBot HTTP 与反向 WebSocket 可用。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag fork">Fork 自 ion-aluminium/OpenShamrock-QQ-9.2.95-adapt</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/Aisupass" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🔑</span>
+                    <span class="repo-name">Aisupass</span>
+                </div>
+                <p class="repo-desc">AISUPASS：对话式的 Android 提权助手，提供多种提权方式。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Dart</span>
+                        <span class="repo-tag fork">Fork 自 dugongzi/Aisupass</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/craft-anything" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🛠️</span>
+                    <span class="repo-name">craft-anything</span>
+                </div>
+                <p class="repo-desc">看懂任意网站、App 或游戏如何工作，再让 AI 为你造一个自己的版本；纯 Rust 的 clean-room 引擎。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Rust</span>
+                        <span class="repo-tag fork">Fork 自 storytold/craft-anything</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/dsh-our-free-model" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🆓</span>
+                    <span class="repo-name">dsh-our-free-model</span>
+                </div>
+                <p class="repo-desc">DeepSeek Harness 免费模型插件：装上即可使用免费车道，无需登录、注册或填写 API Key。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag fork">Fork 自 Ebony-Vinyl/dsh-our-free-model</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/workbuddy-agent-apk" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">📱</span>
+                    <span class="repo-name">workbuddy-agent-apk</span>
+                </div>
+                <p class="repo-desc">把 Go 网关、账号池面板与 DSH Agent 内核打进一个 Android APK：不用电脑、Docker 或服务器，装上手机就是后端。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag fork">Fork 自 Hy-ou/workbuddy-agent-apk</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/docker_k20pro" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🐳</span>
+                    <span class="repo-name">docker_k20pro</span>
+                </div>
+                <p class="repo-desc">为 Redmi K20 Pro（raphael）编译支持 Docker 的 4.14 内核，产出可直接刷入的 boot-docker.img。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Shell</span>
+                        <span class="repo-tag fork">Fork 自 lzh86868/docker_k20pro</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/linuxdeploy" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🐧</span>
+                    <span class="repo-name">linuxdeploy</span>
+                </div>
+                <p class="repo-desc">Linux Deploy：在 Android 设备上以 chroot 方式快速安装并运行 GNU/Linux 发行版。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Java</span>
+                        <span class="repo-tag fork">Fork 自 meefik/linuxdeploy</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/Secluded-Adapter" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🔗</span>
+                    <span class="repo-name">Secluded-Adapter</span>
+                </div>
+                <p class="repo-desc">TRSS-Yunzai 的 Secluded Bot 适配器插件。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">JavaScript</span>
+                        <span class="repo-tag fork">Fork 自 Lovely02Y/Secluded-Adapter</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/DouYin-Plugin" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🎵</span>
+                    <span class="repo-name">DouYin-Plugin</span>
+                </div>
+                <p class="repo-desc">TRSS-Yunzai 抖音适配器插件：基于 douyin.ts，支持抖音私聊 / 群聊消息收发与事件处理。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">JavaScript</span>
+                        <span class="repo-tag fork">Fork 自 dmmdekkd/DouYin-Plugin</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/deepseek-harness-android-updater" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">📲</span>
+                    <span class="repo-name">deepseek-harness-android-updater</span>
+                </div>
+                <p class="repo-desc">把 DeepSeek Harness（DSH）打包成可直接安装的 Android APK，让 AI 免 Root 真正操作手机。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag fork">Fork 自 hkx521/deepseek-harness-android-updater</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/zhenxun_bot_android_ui" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">📊</span>
+                    <span class="repo-name">zhenxun_bot_android_ui</span>
+                </div>
+                <p class="repo-desc">真寻 Bot 的 Android 管理后台：查看运行状态、管理插件与群组、处理好友和群请求、浏览数据库，毛玻璃界面。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag">Kotlin</span>
+                        <span class="repo-tag fork">Fork 自 YuS1aN/zhenxun_bot_android_ui</span>
+                </div>
+                </a>
+                <a class="repo-card" href="https://github.com/huliaiya/WaifuHub" target="_blank" rel="noopener">
+                <div class="repo-head">
+                    <span class="repo-icon">🌸</span>
+                    <span class="repo-name">WaifuHub</span>
+                </div>
+                <p class="repo-desc">二次元角色 / 今日老婆公共图片投递与收集仓库，欢迎通过 Pull Request 投稿。</p>
+                <div class="repo-tags">
+                        <span class="repo-tag fork">Fork 自 MimoKit/WaifuHub</span>
+                </div>
+                </a>
             </div>
         </div>
 
@@ -1782,7 +2265,7 @@
 
         // ===== 滚动监听：导航栏阴影 + 返回顶部显隐 + 导航高亮 =====
         const navLinks = document.querySelectorAll('.nav-link[data-nav]');
-        const sections = ['about', 'plugins', 'scripts', 'sponsor']
+        const sections = ['about', 'plugins', 'scripts', 'repos', 'sponsor']
             .map(id => document.getElementById(id))
             .filter(Boolean);
 
