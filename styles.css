@@ -95,7 +95,7 @@ header { padding: 26px 0 0; }
 .actions { gap: 12px; }
 #theme, .github, .afdian { height: 43px; border-radius: 24px; justify-content: center; }
 #theme { width: 43px; font-size: 17px; }
-.github, .afdian { padding: 0 17px; gap: 9px; font-size: 14px; font-weight: 600; }
+.github, .afdian { padding: 0 17px; gap: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .github svg:first-child, .afdian svg { font-size: 17px; }
 .github svg:last-child { width: 15px; height: 15px; }
 .afdian svg { color: #e1509a; }
@@ -209,6 +209,7 @@ h2 svg {
 .sponsor-info p { font-size: 14px; line-height: 1.8; color: var(--body); margin: 13px 0 20px; max-width: 34em; }
 .sponsor-link {
     gap: 8px;
+    width: fit-content;
     background: var(--button);
     color: #103d62;
     border-radius: 13px;
@@ -264,9 +265,12 @@ footer a { gap: 7px; }
     .brand img { width: 30px; height: 30px; }
     .github, .afdian, #theme { height: 39px; }
     #theme { width: 39px; }
-    .github, .afdian { font-size: 13px; padding: 0 13px; gap: 7px; }
-    .actions { gap: 8px; }
+    .github, .afdian { font-size: 13px; padding: 0 10px; gap: 5px; }
+    .github svg:last-child { display: none; }
+    .brand { font-size: 20px; }
+    .actions { gap: 7px; }
     .sponsor { flex-direction: column; align-items: flex-start; gap: 22px; padding: 24px; }
+    .sponsor-ranking { flex: none; }
     .hero { min-height: 222px; padding-left: 0; }
     h1 { font-size: clamp(32px, 5.6vw, 42px); }
     .hero p { font-size: 14px; margin: 11px 0 16px; max-width: 25em; }
