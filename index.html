@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="浏览 Huli（@huliaiya）在 GitHub 上的公开仓库，按名称、技术语言和项目类型查找机器人插件、Android 应用与开发工具。">
+    <title>Huli 的公开仓库</title>
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="site.js"></script>
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+        <symbol id="github" viewBox="0 0 24 24">
+            <path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.1.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .8-1.6c-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.2 11.2 0 0 1 5.9 0c2.2-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.5.4.9 1.1.9 2.2v3.4c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/>
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+        <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.5A9.2 9.2 0 0 1 10.5 3.1 9.1 9.1 0 1 0 20.9 13.5Z"/></symbol>
+        <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol>
+        <symbol id="book" viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0 0 4h12v-4M10 3v7l2-1.5 2 1.5V3"/></symbol>
+        <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.1 1-5.2 5 1.3 7.1-6.3-3.4-6.3 3.4L7 14.5l-5.2-5 7.1-1z"/></symbol>
+        <symbol id="code" viewBox="0 0 24 24"><path d="M7 7 2 12l5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+        <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+        <symbol id="fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5V9a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5M12 12v4.5"/></symbol>
+        <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    </svg>
+
+    <div class="wrap">
+        <header>
+            <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="35" height="35">Huli</a>
+            <div class="actions">
+                <button type="button" id="theme" class="glass" aria-label="切换深色模式" aria-pressed="false" hidden>
+                    <svg aria-hidden="true"><use href="#moon"/></svg>
+                </button>
+                <a class="github glass" href="https://github.com/huliaiya" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#github"/></svg>GitHub 主页<svg aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="title">
+                <div>
+                    <h1 id="title"><span>Huli</span> 的公开仓库</h1>
+                    <p>从机器人插件到 Android 应用，探索我的 GitHub 项目。</p>
+                    <ul class="stats">
+                        <li><svg aria-hidden="true"><use href="#book"/></svg><b id="total">14</b> 个仓库</li>
+                        <li><svg aria-hidden="true"><use href="#star"/></svg><b id="stars">23</b> Stars</li>
+                        <li><svg aria-hidden="true"><use href="#code"/></svg><b id="languages">8</b> 种语言</li>
+                    </ul>
+                </div>
+                <img class="art" src="assets/folder.svg" alt="" width="580" height="340">
+            </section>
+
+            <div class="toolbar" hidden>
+                <div class="types glass" role="group" aria-label="仓库类型">
+                    <button type="button" data-type="all" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>全部<span></span></button>
+                    <button type="button" data-type="source" aria-pressed="false"><svg aria-hidden="true"><use href="#book"/></svg>自建<span></span></button>
+                    <button type="button" data-type="fork" aria-pressed="false"><svg aria-hidden="true"><use href="#fork"/></svg>Fork<span></span></button>
+                </div>
+                <label class="search glass">
+                    <svg aria-hidden="true"><use href="#search"/></svg>
+                    <input id="search-box" type="search" placeholder="搜索仓库或描述" aria-label="搜索仓库、描述或语言" autocomplete="off" aria-keyshortcuts="/">
+                    <kbd aria-hidden="true">/</kbd>
+                </label>
+                <label class="language glass">
+                    <svg aria-hidden="true"><use href="#filter"/></svg>
+                    <select aria-label="按编程语言筛选"><option value="">全部语言</option></select>
+                    <svg aria-hidden="true"><use href="#down"/></svg>
+                </label>
+            </div>
+            <p class="sr-only" id="result" role="status"></p>
+
+            <section class="projects" aria-label="公开仓库列表">
+                <a class="card glass" href="https://github.com/huliaiya/hulichajian" target="_blank" rel="noopener">
+                    <h2><svg class="violet" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h4a3 3 0 1 1 6 0h4a1 1 0 0 1 1 1v4a3 3 0 1 1 0 6v4a1 1 0 0 1-1 1h-4a3 3 0 1 0-6 0H4a1 1 0 0 1-1-1v-4a3 3 0 1 0 0-6V6a1 1 0 0 1 1-1Z"/></svg>hulichajian</h2>
+                    <p>狐狸插件，为 AstrBot 归档群聊与私聊消息，支持跨平台检索、统计和导出。</p>
+                    <div class="meta"><span class="lang python">Python</span><span class="stars">7</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/huliCode" target="_blank" rel="noopener">
+                    <h2><svg class="blue" aria-hidden="true"><use href="#code"/></svg>huliCode</h2>
+                    <p>在 Android 上用 AI 编写和调试代码，内置 Linux 终端，也可以通过 SSH 连接服务器。</p>
+                    <div class="meta"><span class="lang kotlin">Kotlin</span><span class="stars">1</span><span class="fork" title="Fork 自 jieapi/AiCode">Fork</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/Mugshot" target="_blank" rel="noopener">
+                    <h2><svg class="rose" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6.5h2.5L8.5 4h7l2 2.5H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>Mugshot</h2>
+                    <p>在群聊里查看已接入的安卓设备，了解电量、前台应用和最近的应用使用时长。</p>
+                    <div class="meta"><span class="lang kotlin">Kotlin</span><span class="stars">3</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/hulibot" target="_blank" rel="noopener">
+                    <h2><svg class="mint" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M9 13v2m6-2v2M4 12H2v3h2m16-3h2v3h-2M12 7V3H9"/></svg>hulibot</h2>
+                    <p>为 Linux QQ 提供 OneBot 11 接口，支持多账号运行与网页面板管理。</p>
+                    <div class="meta"><span class="lang typescript">TypeScript</span><span class="stars">2</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/huliapi" target="_blank" rel="noopener">
+                    <h2><svg class="amber" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10v10M3 7l9 5 9-5M7.5 4.5l9 5"/></svg>huliapi</h2>
+                    <p>搭建自己的 API 分发平台，集中管理接口、用户、计费、支付和调用统计。</p>
+                    <div class="meta"><span class="lang javascript">JavaScript</span><span class="stars">2</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/astr-twitter" target="_blank" rel="noopener">
+                    <h2><svg class="sky" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 13.5a4.8 4.8 0 0 1 .8-5.6L14 4.2a4.3 4.3 0 0 1 6.1 6.1l-2.2 2.2m-3.4-2a4.8 4.8 0 0 1-.8 5.6L10 19.8a4.3 4.3 0 0 1-6.1-6.1l2.2-2.2"/></svg>astr-twitter</h2>
+                    <p>在 AstrBot 中解析 X（Twitter）帖子链接，直接在聊天里查看图片、视频和动图。</p>
+                    <div class="meta"><span class="lang python">Python</span><span class="stars">2</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/trss-yunzai-plugin-skill" target="_blank" rel="noopener">
+                    <h2><svg class="violet" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2.5 5v14Q7 17 12 20q5-3 9.5-1V5Q17 3 12 6v14Z"/></svg>trss-yunzai-plugin-skill</h2>
+                    <p>为开发者和 AI 助手提供 TRSS-Yunzai 插件开发指南、代码模板和迁移清单。</p>
+                    <div class="meta"><span class="lang javascript">JavaScript</span><span class="stars">3</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/NetEase-Plugin" target="_blank" rel="noopener">
+                    <h2><svg class="rose" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h10c3 0 3.8 4.8 4.8 10 .9 5-2.3 5.8-4.3 3.3L15 15H9l-2.5 3.3c-2 2.5-5.2 1.7-4.3-3.3C3.2 9.8 4 5 7 5Z"/><path d="M6 10h4m-2-2v4m7-1h.1M18 9h.1"/></svg>NetEase-Plugin</h2>
+                    <p>通过云崽机器人查询《蛋仔派对》赛季战绩、周报和《光·遇》王国日记。</p>
+                    <div class="meta"><span class="lang javascript">JavaScript</span><span class="stars">0</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/hongmi-ubuntu" target="_blank" rel="noopener">
+                    <h2><svg class="amber" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>hongmi-ubuntu</h2>
+                    <p>为红米 K20 Pro 和小米 9T Pro 构建可刷入的 Ubuntu 24.04 桌面镜像。</p>
+                    <div class="meta"><span class="lang shell">Shell</span><span class="stars">1</span><span class="fork" title="Fork 自 GengWei1997/linux-xiaomi-raphael-uboot">Fork</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/Aisupass" target="_blank" rel="noopener">
+                    <h2><svg class="mint" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Aisupass</h2>
+                    <p>通过 AI 对话查看手机的 Root 和 ADB 状态，了解设备信息与内核配置。</p>
+                    <div class="meta"><span class="lang dart">Dart</span><span class="stars">0</span><span class="fork" title="Fork 自 dugongzi/Aisupass">Fork</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/craft-anything" target="_blank" rel="noopener">
+                    <h2><svg class="violet" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 4 2.3 6.7L19 13l-6.7 2.3L10 22l-2.3-6.7L1 13l6.7-2.3Z M19 2v6m-3-3h6m-2 12v4m-2-2h4"/></svg>craft-anything</h2>
+                    <p>分析网站和应用的运行方式，借助 AI 从头实现新项目，对照实际效果调整细节。</p>
+                    <div class="meta"><span class="lang rust">Rust</span><span class="stars">0</span><span class="fork" title="Fork 自 storytold/craft-anything">Fork</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/DouYin-Plugin" target="_blank" rel="noopener">
+                    <h2><svg class="rose" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm4 4 6 3-6 3Z"/></svg>DouYin-Plugin</h2>
+                    <p>让 TRSS-Yunzai 机器人接入抖音，收发私聊和群聊消息，处理好友和入群申请。</p>
+                    <div class="meta"><span class="lang javascript">JavaScript</span><span class="stars">0</span><span class="fork" title="Fork 自 dmmdekkd/DouYin-Plugin">Fork</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/zhenxun_bot_android_ui" target="_blank" rel="noopener">
+                    <h2><svg class="blue" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4m-3 14h2"/></svg>zhenxun_bot_android_ui</h2>
+                    <p>在 Android 上查看真寻机器人的运行状态，管理插件和群组，处理好友和入群申请。</p>
+                    <div class="meta"><span class="lang kotlin">Kotlin</span><span class="stars">1</span><span class="fork" title="Fork 自 YuS1aN/zhenxun_bot_android_ui">Fork</span></div>
+                </a>
+                <a class="card glass" href="https://github.com/huliaiya/huliaiya.github.io" target="_blank" rel="noopener">
+                    <h2><svg class="sky" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>huliaiya.github.io</h2>
+                    <p>本站源码。用静态页面展示我的公开仓库，支持关键词搜索和编程语言筛选。</p>
+                    <div class="meta"><span class="lang html">HTML</span><span class="stars">1</span></div>
+                </a>
+            </section>
+            <div id="empty" class="glass" hidden>
+                <svg aria-hidden="true"><use href="#search"/></svg>
+                <p>没有找到匹配的仓库</p>
+                <button type="button">清除筛选</button>
+            </div>
+        </main>
+
+        <footer>
+            <a href="https://github.com/huliaiya" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>@huliaiya</a>
+            <a href="https://github.com/huliaiya?tab=repositories" target="_blank" rel="noopener">在 GitHub 查看全部仓库 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </footer>
+    </div>
+</body>
+</html>
