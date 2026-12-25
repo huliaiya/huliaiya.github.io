@@ -86,7 +86,7 @@ h1, h2, p, ul { margin: 0; }
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
 }
-header, .brand, .actions, .github, .afdian, #theme, .stats, .stats li, .toolbar, .types, .types button, .toolbar label, h2, .meta, .meta span, footer, footer a, .sponsor-link, .sponsor-ranking li {
+header, .brand, .actions, .github, .gitee, .afdian, #theme, .stats, .stats li, .toolbar, .types, .types button, .toolbar label, h2, .meta, .meta span, footer, footer a, .sponsor-link, .sponsor-ranking li {
     display: flex;
     align-items: center;
 }
@@ -95,11 +95,11 @@ header { padding: 26px 0 0; }
 .brand { gap: 10px; font-size: 27px; font-weight: 800; letter-spacing: -1px; }
 .brand img { filter: drop-shadow(0 3px 5px #168dd933); }
 .actions { gap: 12px; }
-#theme, .github, .afdian { height: 43px; border-radius: 24px; justify-content: center; }
+#theme, .github, .gitee, .afdian { height: 43px; border-radius: 24px; justify-content: center; }
 #theme { width: 43px; font-size: 17px; }
-.github, .afdian { padding: 0 17px; gap: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; }
-.github svg:first-child, .afdian svg { font-size: 17px; }
-.github svg:last-child { width: 15px; height: 15px; }
+.github, .gitee, .afdian { padding: 0 17px; gap: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.github svg:first-child, .gitee svg:first-child, .afdian svg { font-size: 17px; }
+.github svg:last-child, .gitee svg:last-child { width: 15px; height: 15px; }
 .afdian { background: var(--love); color: #6d1b46; border-color: rgba(255, 255, 255, .95); box-shadow: 0 5px 16px rgba(232, 92, 159, .2); }
 .dark .afdian { color: #ffe3f1; border-color: rgba(255, 202, 230, .24); }
 .afdian svg { color: #ff8cc4; fill: #ff6fb3; animation: heartbeat 2.4s ease-in-out infinite; transform-origin: center; }
@@ -225,7 +225,10 @@ h2 svg {
 .meta { color: var(--body); font-size: 13px; gap: 17px; margin-top: auto; min-height: 24px; }
 .meta span { gap: 6px; }
 .meta svg { width: 15px; height: 15px; }
-.fork { margin-left: auto; background: var(--muted); border-radius: 10px; padding: 4px 9px; font-size: 12px; }
+.fork { margin-left: auto; }
+.host { margin-left: auto; background: var(--muted); border-radius: 10px; padding: 4px 9px; font-size: 12px; }
+.host svg { width: 13px; height: 13px; }
+.gitee-icon { width: 1.05em; height: 1.05em; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--accent); }
 .lang::before { content: ""; width: 10px; height: 10px; background: var(--dot); border-radius: 50%; }
 .python { --dot: #3572a5; }
 .kotlin { --dot: #42b6ed; }
@@ -235,6 +238,7 @@ h2 svg {
 .dart { --dot: #00b4ab; }
 .rust { --dot: #df8c61; }
 .html { --dot: #e34c26; }
+.c { --dot: #555555; }
 #empty { text-align: center; padding: 62px 0; border-radius: 23px; color: var(--body); }
 #empty svg { width: 28px; height: 28px; color: var(--accent); }
 #empty p { margin: 12px 0; }
@@ -308,10 +312,10 @@ footer a { gap: 7px; }
     header { padding-top: 18px; }
     .brand { font-size: 23px; gap: 7px; }
     .brand img { width: 30px; height: 30px; }
-    .github, .afdian, #theme { height: 39px; }
+    .github, .gitee, .afdian, #theme { height: 39px; }
     #theme { width: 39px; }
-    .github, .afdian { font-size: 13px; padding: 0 10px; gap: 5px; }
-    .github svg:last-child { display: none; }
+    .github, .gitee, .afdian { font-size: 13px; padding: 0 10px; gap: 5px; }
+    .github svg:last-child, .gitee svg:last-child { display: none; }
     .brand { font-size: 20px; }
     .actions { gap: 7px; }
     .afdian-name { display: none; }
@@ -369,7 +373,7 @@ footer a { gap: 7px; }
 }
 @media (max-width: 350px) {
     .afdian { width: 39px; padding: 0; font-size: 0; gap: 0; }
-    .types button svg, .github svg:last-child { display: none; }
+    .types button svg, .github svg:last-child, .gitee svg:last-child { display: none; }
     .hero p { width: 70%; }
     .art { width: 38%; top: 14%; }
     .stats li + li::before { margin: 0 3px 0 6px; }
