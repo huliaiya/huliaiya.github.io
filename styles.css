@@ -119,17 +119,14 @@ header { padding: 26px 0 0; }
 .dark .sponsor-banner > a { color: #ffe3f1; }
 .dark .sponsor-banner strong { color: var(--ink); }
 .sponsor-banner-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 14px;
-    background: var(--love);
-    color: #c42e77;
+    width: 34px;
+    height: 34px;
+    color: #ef5ba3;
+    fill: #ff9acb;
     flex: none;
+    animation: heartbeat 2.4s ease-in-out .6s infinite;
+    transform-origin: center;
 }
-.sponsor-banner-icon svg { width: 22px; height: 22px; fill: #ff7cb6; animation: heartbeat 2.4s ease-in-out .6s infinite; transform-origin: center; }
 .sponsor-banner p { flex: 1; font-size: 13px; line-height: 1.75; color: var(--body); }
 .sponsor-banner strong { color: var(--ink); font-size: 14px; }
 .sponsor-banner > a {
@@ -252,7 +249,7 @@ h2 svg {
     gap: 32px;
 }
 .sponsor-info h2 { font-size: 21px; gap: 11px; }
-.sponsor-info h2 svg { color: #e1509a; fill: #ffb6d6; width: 23px; height: 23px; animation: heartbeat 2.4s ease-in-out 1.2s infinite; transform-origin: center; }
+.sponsor-info h2 svg { color: #e1509a; fill: #ffb6d6; width: 16px; height: 16px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .sponsor-info p { font-size: 14px; line-height: 1.8; color: var(--body); margin: 13px 0 20px; max-width: 34em; }
 .sponsor-link {
     gap: 8px;
@@ -386,5 +383,5 @@ footer a { gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .card { transition: none; }
-    .afdian svg, .sponsor-banner-icon svg, .sponsor-info h2 svg { animation: none; }
+    .afdian svg, .sponsor-banner-icon { animation: none; }
 }
