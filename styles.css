@@ -1,38 +1,38 @@
 :root {
     color-scheme: light;
-    --ink: #1d203a;
-    --body: #535a76;
-    --subtle: #667089;
-    --accent: #6e48e9;
+    --ink: #142f4c;
+    --body: #425e76;
+    --subtle: #506d86;
+    --accent: #096fae;
     --edge: rgba(255, 255, 255, .91);
     --surface: rgba(255, 255, 255, .61);
     --hover: rgba(255, 255, 255, .84);
-    --muted: rgba(81, 86, 152, .1);
-    --shadow: 0 7px 25px rgba(72, 61, 154, .06);
-    --sky: #f0f4ff;
-    --lavender: #d5ccff;
-    --blush: #ffdaed;
-    --aqua: #c1f4ff;
-    --blue: #c8ddff;
-    --button: linear-gradient(115deg, #8366fb, #6748e9);
+    --muted: rgba(39, 121, 178, .1);
+    --shadow: 0 7px 25px rgba(32, 116, 179, .08);
+    --sky: #f2faff;
+    --azure: #bbdfff;
+    --mint: #cef6ef;
+    --aqua: #bff3ff;
+    --blue: #c6e6ff;
+    --button: linear-gradient(115deg, #9ee5ff, #69bcff);
 }
 
 :root.dark {
     color-scheme: dark;
-    --ink: #f4f3ff;
-    --body: #ced2eb;
-    --subtle: #b5bbd3;
-    --accent: #c0aaff;
-    --edge: rgba(234, 237, 255, .17);
-    --surface: rgba(31, 32, 61, .67);
-    --hover: rgba(50, 50, 88, .83);
-    --muted: rgba(200, 207, 255, .13);
-    --shadow: 0 8px 24px rgba(8, 7, 34, .15);
-    --sky: #121327;
-    --lavender: #472e72;
-    --blush: #472943;
-    --aqua: #16435b;
-    --blue: #213767;
+    --ink: #f0f9ff;
+    --body: #c6dded;
+    --subtle: #a8c6dd;
+    --accent: #82d4ff;
+    --edge: rgba(202, 236, 255, .17);
+    --surface: rgba(16, 42, 65, .72);
+    --hover: rgba(29, 67, 99, .86);
+    --muted: rgba(155, 214, 255, .13);
+    --shadow: 0 8px 24px rgba(1, 16, 30, .2);
+    --sky: #091a2b;
+    --azure: #164773;
+    --mint: #103f46;
+    --aqua: #13506a;
+    --blue: #153b61;
 }
 
 * { box-sizing: border-box; }
@@ -51,11 +51,11 @@ body::before {
     z-index: -1;
     inset: 0;
     background:
-        radial-gradient(ellipse 44% 54% at 3% 83%, var(--blush), transparent),
+        radial-gradient(ellipse 44% 54% at 3% 83%, var(--mint), transparent),
         radial-gradient(ellipse 43% 71% at 94% 6%, var(--aqua), transparent),
-        radial-gradient(ellipse 49% 70% at 71% 54%, var(--lavender), transparent),
+        radial-gradient(ellipse 49% 70% at 71% 54%, var(--azure), transparent),
         radial-gradient(ellipse 41% 60% at 98% 95%, var(--blue), transparent),
-        radial-gradient(ellipse 51% 64% at 11% -8%, var(--lavender), transparent),
+        radial-gradient(ellipse 51% 64% at 11% -8%, var(--azure), transparent),
         var(--sky);
 }
 a, button, input, select { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; }
@@ -91,7 +91,7 @@ header, .brand, .actions, .github, #theme, .stats, .stats li, .toolbar, .types, 
 header, footer { justify-content: space-between; }
 header { padding: 26px 0 0; }
 .brand { gap: 10px; font-size: 27px; font-weight: 800; letter-spacing: -1px; }
-.brand img { filter: drop-shadow(0 3px 5px #6848e833); }
+.brand img { filter: drop-shadow(0 3px 5px #168dd933); }
 .actions { gap: 12px; }
 #theme, .github { height: 43px; border-radius: 24px; justify-content: center; }
 #theme { width: 43px; font-size: 17px; }
@@ -111,14 +111,14 @@ header { padding: 26px 0 0; }
 h1 { font-size: clamp(44px, 4.45vw, 64px); letter-spacing: -.045em; line-height: 1.2; font-weight: 800; }
 h1 span {
     color: var(--accent);
-    background: linear-gradient(120deg, #5a59f8 10%, #9f50ef 91%);
+    background: linear-gradient(120deg, #1674d3 10%, #0081b6 91%);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     font-size: 1.12em;
     letter-spacing: -.055em;
 }
-.dark h1 span { background-image: linear-gradient(120deg,#9897ff, #e59cff); }
+.dark h1 span { background-image: linear-gradient(120deg, #69baff, #89e6ff); }
 .hero p { font-size: clamp(15px, 1.32vw, 18px); line-height: 1.8; color: var(--body); margin: 14px 0 24px; }
 .art { width: 45%; height: auto; object-fit: contain; margin-right: 1.1%; pointer-events: none; user-select: none; }
 .stats { padding: 0; color: var(--body); list-style: none; font-size: 14px; }
@@ -133,7 +133,7 @@ h1 span {
 .types, .toolbar label { border-radius: 16px; height: 54px; }
 .types { padding: 5px; margin-right: auto; gap: 3px; }
 .types button { height: 100%; gap: 7px; justify-content: center; border-radius: 12px; color: var(--body); padding: 0 17px; font-weight: 600; }
-.types button[aria-pressed="true"] { background: var(--button); color: white; box-shadow: 0 3px 8px #734ce72b; }
+.types button[aria-pressed="true"] { background: var(--button); color: #103d62; box-shadow: 0 3px 8px #228ad62b; }
 .types span { background: var(--muted); border-radius: 8px; font-size: 12px; line-height: 20px; padding: 0 6px; font-variant-numeric: tabular-nums; }
 .types button[aria-pressed="true"] span { background: #ffffff3d; }
 .search { gap: 10px; padding: 0 14px 0 17px; width: min(30%, 320px); }
@@ -169,7 +169,7 @@ h2 svg {
     color: white;
     box-shadow: inset 0 1px 2px #fff6, 0 5px 12px color-mix(in srgb, var(--color) 21%, transparent);
 }
-.violet { --tint: #b595ff; --color: #7450f4; }
+.azure { --tint: #91ddff; --color: #2693ed; }
 .blue { --tint: #76beff; --color: #4778f8; }
 .rose { --tint: #ffa7ca; --color: #f45593; }
 .mint { --tint: #61dfc7; --color: #13b1a3; }
@@ -183,7 +183,7 @@ h2 svg {
 .fork { margin-left: auto; background: var(--muted); border-radius: 10px; padding: 4px 9px; font-size: 12px; }
 .lang::before { content: ""; width: 10px; height: 10px; background: var(--dot); border-radius: 50%; }
 .python { --dot: #3572a5; }
-.kotlin { --dot: #a476ff; }
+.kotlin { --dot: #42b6ed; }
 .javascript { --dot: #f1cf3f; }
 .typescript { --dot: #3178c6; }
 .shell { --dot: #75c462; }
@@ -198,7 +198,7 @@ footer { padding: 40px 0; color: var(--body); font-size: 14px; }
 footer a { gap: 7px; }
 
 @media (hover: hover) {
-    .card:hover { transform: translateY(-4px); box-shadow: 0 13px 30px rgba(68, 58, 134, .14); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 13px 30px rgba(31, 109, 167, .15); }
     .card:hover, .types button[aria-pressed="false"]:hover, .actions > :hover { background: var(--hover); }
     .card:hover > svg, footer a:hover { color: var(--accent); opacity: 1; }
 }
