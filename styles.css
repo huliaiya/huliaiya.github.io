@@ -249,7 +249,7 @@ h2 svg {
     gap: 32px;
 }
 .sponsor-info h2 { font-size: 21px; gap: 11px; }
-.sponsor-info h2 svg { color: #e1509a; fill: #ffb6d6; width: 16px; height: 16px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.sponsor-info h2 svg { color: #e1509a; fill: #ffb6d6; width: 22px; height: 22px; padding: 0; border-radius: 0; background: none; box-shadow: none; animation: heartbeat 2.4s ease-in-out 1.2s infinite; transform-origin: center; }
 .sponsor-info p { font-size: 14px; line-height: 1.8; color: var(--body); margin: 13px 0 20px; max-width: 34em; }
 .sponsor-link {
     gap: 8px;
@@ -383,5 +383,5 @@ footer a { gap: 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .card { transition: none; }
-    .afdian svg, .sponsor-banner-icon { animation: none; }
+    .afdian svg, .sponsor-banner-icon, .sponsor-info h2 svg { animation: none; }
 }
