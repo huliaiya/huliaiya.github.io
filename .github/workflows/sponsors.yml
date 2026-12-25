@@ -1,0 +1,49 @@
+name: Update Afdian sponsors
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch top sponsors
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.request
+
+          url = 'https://afdian.com/api/creator/get-top-sponsors?user_id=9f12eec4813a11f1a1ac5254001e7c00'
+          with urllib.request.urlopen(url, timeout=20) as response:
+              data = json.load(response)
+          if data.get('ec') != 200:
+              raise SystemExit(f"Afdian API error: {data.get('em')}")
+          sponsors = [
+              {
+                  'name': item['name'],
+                  'avatar': item['avatar'],
+                  'url': 'https://afdian.com/u/' + (item.get('url_slug') or item['user_id']),
+              }
+              for item in data['data']['list']
+          ]
+          with open('sponsors.json', 'w', encoding='utf-8') as file:
+              json.dump({'sponsors': sponsors}, file, ensure_ascii=False, indent=2)
+              file.write('\n')
+          PY
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- sponsors.json; then
+            echo 'No sponsor changes'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sponsors.json
+          git commit -m 'Update Afdian sponsors'
+          git push

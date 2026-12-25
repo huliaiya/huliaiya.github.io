@@ -6,8 +6,8 @@
     <meta name="description" content="浏览 Huli（@huliaiya）在 GitHub 上的公开仓库，按名称、技术语言和项目类型查找机器人插件、Android 应用与开发工具。">
     <title>Huli 的公开仓库</title>
     <link rel="icon" href="assets/mark.svg?v=2" type="image/svg+xml">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <script defer src="site.js"></script>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <script defer src="site.js?v=3"></script>
 </head>
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
@@ -25,6 +25,7 @@
         <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol>
         <symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></symbol>
         <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 0 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4Z"/></symbol>
     </svg>
 
     <div class="wrap">
@@ -36,6 +37,9 @@
                 </button>
                 <a class="github glass" href="https://github.com/huliaiya" target="_blank" rel="noopener">
                     <svg aria-hidden="true"><use href="#github"/></svg>GitHub 主页<svg aria-hidden="true"><use href="#arrow"/></svg>
+                </a>
+                <a class="afdian glass" href="https://afdian.com/a/hulihulihuli" target="_blank" rel="noopener">
+                    <svg aria-hidden="true"><use href="#heart"/></svg>爱发电
                 </a>
             </div>
         </header>
@@ -150,6 +154,20 @@
                 <p>没有找到匹配的仓库</p>
                 <button type="button">清除筛选</button>
             </div>
+            <section class="sponsor glass" aria-labelledby="sponsor-title">
+                <div class="sponsor-info">
+                    <h2 id="sponsor-title"><svg aria-hidden="true"><use href="#heart"/></svg>赞助支持</h2>
+                    <p>如果这些项目对你有帮助，欢迎在爱发电支持我，帮助持续维护与更新。</p>
+                    <a class="sponsor-link" href="https://afdian.com/a/hulihulihuli" target="_blank" rel="noopener">
+                        前往爱发电<svg aria-hidden="true"><use href="#arrow"/></svg>
+                    </a>
+                </div>
+                <div class="sponsor-ranking">
+                    <h3>最近 31 天发电榜</h3>
+                    <ul id="sponsors" aria-live="polite"></ul>
+                    <p id="sponsors-note" class="sponsor-note"></p>
+                </div>
+            </section>
         </main>
 
         <footer>

@@ -83,3 +83,38 @@ theme.addEventListener('click', () => {
     theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
 });
 theme.hidden = false;
+
+const sponsorList = document.querySelector('#sponsors');
+const sponsorNote = document.querySelector('#sponsors-note');
+
+fetch('sponsors.json')
+    .then(response => {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+    })
+    .then(data => {
+        const sponsors = Array.isArray(data.sponsors) ? data.sponsors : [];
+        if (!sponsors.length) {
+            sponsorNote.textContent = '暂无赞助者';
+            return;
+        }
+        for (const sponsor of sponsors) {
+            const item = document.createElement('li');
+            const avatar = document.createElement('img');
+            avatar.src = sponsor.avatar;
+            avatar.alt = '';
+            avatar.loading = 'lazy';
+            avatar.referrerPolicy = 'no-referrer';
+            const link = document.createElement('a');
+            link.href = sponsor.url;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            link.textContent = sponsor.name;
+            item.append(avatar, link);
+            sponsorList.append(item);
+        }
+        sponsorNote.textContent = '数据每日自动更新';
+    })
+    .catch(() => {
+        sponsorNote.textContent = '前往爱发电查看最新赞助者';
+    });

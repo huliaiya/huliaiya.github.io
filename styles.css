@@ -84,7 +84,7 @@ h1, h2, p, ul { margin: 0; }
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
 }
-header, .brand, .actions, .github, #theme, .stats, .stats li, .toolbar, .types, .types button, .toolbar label, h2, .meta, .meta span, footer, footer a {
+header, .brand, .actions, .github, .afdian, #theme, .stats, .stats li, .toolbar, .types, .types button, .toolbar label, h2, .meta, .meta span, footer, footer a, .sponsor-link, .sponsor-ranking li {
     display: flex;
     align-items: center;
 }
@@ -93,11 +93,12 @@ header { padding: 26px 0 0; }
 .brand { gap: 10px; font-size: 27px; font-weight: 800; letter-spacing: -1px; }
 .brand img { filter: drop-shadow(0 3px 5px #168dd933); }
 .actions { gap: 12px; }
-#theme, .github { height: 43px; border-radius: 24px; justify-content: center; }
+#theme, .github, .afdian { height: 43px; border-radius: 24px; justify-content: center; }
 #theme { width: 43px; font-size: 17px; }
-.github { padding: 0 17px; gap: 9px; font-size: 14px; font-weight: 600; }
-.github svg:first-child { font-size: 17px; }
+.github, .afdian { padding: 0 17px; gap: 9px; font-size: 14px; font-weight: 600; }
+.github svg:first-child, .afdian svg { font-size: 17px; }
 .github svg:last-child { width: 15px; height: 15px; }
+.afdian svg { color: #e1509a; }
 
 .hero {
     display: flex;
@@ -194,6 +195,43 @@ h2 svg {
 #empty svg { width: 28px; height: 28px; color: var(--accent); }
 #empty p { margin: 12px 0; }
 #empty button { color: var(--accent); font-weight: 600; font-size: 14px; padding: 8px; }
+.sponsor {
+    border-radius: 23px;
+    padding: 28px 30px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+.sponsor-info h2 { font-size: 21px; gap: 11px; }
+.sponsor-info h2 svg { color: #e1509a; fill: #ffb6d6; width: 23px; height: 23px; }
+.sponsor-info p { font-size: 14px; line-height: 1.8; color: var(--body); margin: 13px 0 20px; max-width: 34em; }
+.sponsor-link {
+    gap: 8px;
+    background: var(--button);
+    color: #103d62;
+    border-radius: 13px;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 3px 8px #228ad62b;
+}
+.sponsor-link svg { width: 15px; height: 15px; }
+.sponsor-ranking { flex: 0 0 250px; }
+.sponsor-ranking h3 { font-size: 13px; font-weight: 600; color: var(--subtle); margin: 0 0 12px; }
+.sponsor-ranking ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 9px; }
+.sponsor-ranking li {
+    gap: 7px;
+    padding: 4px 11px 4px 4px;
+    border-radius: 20px;
+    background: var(--muted);
+    color: var(--body);
+    font-size: 13px;
+}
+.sponsor-ranking img { width: 27px; height: 27px; border-radius: 50%; object-fit: cover; background: var(--edge); }
+.sponsor-ranking a:hover { color: var(--accent); }
+.sponsor-note { font-size: 12px; color: var(--subtle); margin-top: 11px; }
 footer { padding: 40px 0; color: var(--body); font-size: 14px; }
 footer a { gap: 7px; }
 
@@ -224,10 +262,11 @@ footer a { gap: 7px; }
     header { padding-top: 18px; }
     .brand { font-size: 23px; gap: 7px; }
     .brand img { width: 30px; height: 30px; }
-    .github, #theme { height: 39px; }
+    .github, .afdian, #theme { height: 39px; }
     #theme { width: 39px; }
-    .github { font-size: 13px; padding: 0 13px; gap: 7px; }
+    .github, .afdian { font-size: 13px; padding: 0 13px; gap: 7px; }
     .actions { gap: 8px; }
+    .sponsor { flex-direction: column; align-items: flex-start; gap: 22px; padding: 24px; }
     .hero { min-height: 222px; padding-left: 0; }
     h1 { font-size: clamp(32px, 5.6vw, 42px); }
     .hero p { font-size: 14px; margin: 11px 0 16px; max-width: 25em; }
@@ -275,6 +314,7 @@ footer a { gap: 7px; }
     .language select { padding-left: 12px; }
 }
 @media (max-width: 350px) {
+    .afdian { width: 39px; padding: 0; font-size: 0; gap: 0; }
     .types button svg, .github svg:last-child { display: none; }
     .hero p { width: 70%; }
     .art { width: 38%; top: 14%; }
