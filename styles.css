@@ -102,7 +102,7 @@ header { padding: 26px 0 0; }
 .github svg:last-child { width: 15px; height: 15px; }
 .afdian { background: var(--love); color: #6d1b46; border-color: rgba(255, 255, 255, .95); box-shadow: 0 5px 16px rgba(232, 92, 159, .2); }
 .dark .afdian { color: #ffe3f1; border-color: rgba(255, 202, 230, .24); }
-.afdian svg { color: #ff8cc4; fill: #ff6fb3; }
+.afdian svg { color: #ff8cc4; fill: #ff6fb3; animation: heartbeat 2.4s ease-in-out infinite; transform-origin: center; }
 .sponsor-banner {
     display: flex;
     align-items: center;
@@ -129,7 +129,7 @@ header { padding: 26px 0 0; }
     color: #c42e77;
     flex: none;
 }
-.sponsor-banner-icon svg { width: 22px; height: 22px; fill: #ff7cb6; }
+.sponsor-banner-icon svg { width: 22px; height: 22px; fill: #ff7cb6; animation: heartbeat 2.4s ease-in-out .6s infinite; transform-origin: center; }
 .sponsor-banner p { flex: 1; font-size: 13px; line-height: 1.75; color: var(--body); }
 .sponsor-banner strong { color: var(--ink); font-size: 14px; }
 .sponsor-banner > a {
@@ -252,7 +252,7 @@ h2 svg {
     gap: 32px;
 }
 .sponsor-info h2 { font-size: 21px; gap: 11px; }
-.sponsor-info h2 svg { color: #e1509a; fill: #ffb6d6; width: 23px; height: 23px; }
+.sponsor-info h2 svg { color: #e1509a; fill: #ffb6d6; width: 23px; height: 23px; animation: heartbeat 2.4s ease-in-out 1.2s infinite; transform-origin: center; }
 .sponsor-info p { font-size: 14px; line-height: 1.8; color: var(--body); margin: 13px 0 20px; max-width: 34em; }
 .sponsor-link {
     gap: 8px;
@@ -377,6 +377,14 @@ footer a { gap: 7px; }
     .art { width: 38%; top: 14%; }
     .stats li + li::before { margin: 0 3px 0 6px; }
 }
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.22); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.16); }
+    56% { transform: scale(1); }
+}
 @media (prefers-reduced-motion: reduce) {
     .card { transition: none; }
+    .afdian svg, .sponsor-banner-icon svg, .sponsor-info h2 svg { animation: none; }
 }
