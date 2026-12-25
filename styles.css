@@ -15,6 +15,7 @@
     --aqua: #bff3ff;
     --blue: #c6e6ff;
     --button: linear-gradient(115deg, #9ee5ff, #69bcff);
+    --love: linear-gradient(115deg, #ffd0e7, #ff9ecd);
 }
 
 :root.dark {
@@ -33,6 +34,7 @@
     --mint: #103f46;
     --aqua: #13506a;
     --blue: #153b61;
+    --love: linear-gradient(115deg, #6b2e54, #96386e);
 }
 
 * { box-sizing: border-box; }
@@ -98,7 +100,52 @@ header { padding: 26px 0 0; }
 .github, .afdian { padding: 0 17px; gap: 9px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .github svg:first-child, .afdian svg { font-size: 17px; }
 .github svg:last-child { width: 15px; height: 15px; }
-.afdian svg { color: #e1509a; }
+.afdian { background: var(--love); color: #6d1b46; border-color: rgba(255, 255, 255, .95); box-shadow: 0 5px 16px rgba(232, 92, 159, .2); }
+.dark .afdian { color: #ffe3f1; border-color: rgba(255, 202, 230, .24); }
+.afdian svg { color: #ff8cc4; fill: #ff6fb3; }
+.sponsor-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 26px;
+    padding: 18px 22px;
+    border-radius: 20px;
+    background: linear-gradient(100deg, rgba(255, 236, 246, .82), rgba(255, 255, 255, .61) 62%);
+    border-color: rgba(255, 255, 255, .94);
+}
+.dark .sponsor-banner {
+    background: linear-gradient(100deg, rgba(74, 31, 57, .72), var(--surface) 62%);
+}
+.dark .sponsor-banner > a { color: #ffe3f1; }
+.dark .sponsor-banner strong { color: var(--ink); }
+.sponsor-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: var(--love);
+    color: #c42e77;
+    flex: none;
+}
+.sponsor-banner-icon svg { width: 22px; height: 22px; fill: #ff7cb6; }
+.sponsor-banner p { flex: 1; font-size: 13px; line-height: 1.75; color: var(--body); }
+.sponsor-banner strong { color: var(--ink); font-size: 14px; }
+.sponsor-banner > a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 12px;
+    background: var(--love);
+    color: #6d1b46;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(232, 92, 159, .18);
+}
+.sponsor-banner > a svg { width: 14px; height: 14px; }
 
 .hero {
     display: flex;
@@ -239,6 +286,7 @@ footer a { gap: 7px; }
 @media (hover: hover) {
     .card:hover { transform: translateY(-4px); box-shadow: 0 13px 30px rgba(31, 109, 167, .15); }
     .card:hover, .types button[aria-pressed="false"]:hover, .actions > :hover { background: var(--hover); }
+    .afdian:hover, .sponsor-banner > a:hover { background: linear-gradient(115deg, #ffc2de, #ff8ac0); }
     .card:hover > svg, footer a:hover { color: var(--accent); opacity: 1; }
 }
 @media (max-width: 1120px) {
@@ -269,6 +317,10 @@ footer a { gap: 7px; }
     .github svg:last-child { display: none; }
     .brand { font-size: 20px; }
     .actions { gap: 7px; }
+    .afdian-name { display: none; }
+    .sponsor-banner { flex-wrap: wrap; gap: 12px; padding: 16px; }
+    .sponsor-banner p { flex-basis: calc(100% - 56px); }
+    .sponsor-banner > a { margin-left: auto; }
     .sponsor { flex-direction: column; align-items: flex-start; gap: 22px; padding: 24px; }
     .sponsor-ranking { flex: none; }
     .hero { min-height: 222px; padding-left: 0; }
@@ -297,6 +349,7 @@ footer a { gap: 7px; }
     .art { position: absolute; width: 44%; max-width: 228px; right: 0; top: 9%; }
     .stats { gap: 0; }
     .stats li + li::before { margin: 0 8px 0 13px; }
+    .sponsor-banner p { flex-basis: 100%; }
     .projects { grid-template-columns: minmax(0, 1fr); gap: 14px; }
     .card { border-radius: 20px; padding: 18px 19px 16px; }
     .card p { margin: 12px 0 15px; line-height: 1.68; }
